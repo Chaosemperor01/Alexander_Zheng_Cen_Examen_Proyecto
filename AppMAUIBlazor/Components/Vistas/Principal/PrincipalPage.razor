@@ -1,0 +1,66 @@
+@page "/inicio"
+@inject NavigationManager NavigationManager
+
+<PageTitle>Gestor de Proyectos | Inicio</PageTitle>
+
+<div class="container py-4 py-lg-5">
+    <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-7">
+            <p class="text-primary fw-semibold mb-2">GESTOR DE PROYECTOS</p>
+            <h1 class="display-5 fw-bold mb-3">Todo lo que necesitas para organizar tu trabajo.</h1>
+            <p class="lead text-secondary mb-4">
+                Administra tus proyectos de manera simple, consulta sus detalles y mantén tus ideas en un solo lugar.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary px-4" @onclick="VerProyectos">Ver proyectos</button>
+                <button class="btn btn-outline-secondary px-4" @onclick="CrearProyecto">Crear proyecto</button>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="bg-light border rounded-3 p-4">
+                <h2 class="h5 mb-3">Desde aquí puedes</h2>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item bg-transparent px-0">Consultar tus proyectos registrados</li>
+                    <li class="list-group-item bg-transparent px-0">Crear nuevos proyectos</li>
+                    <li class="list-group-item bg-transparent px-0">Revisar el detalle de cada proyecto</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-top pt-4">
+        <h2 class="h4 mb-3">Una forma sencilla de comenzar</h2>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="d-flex gap-3">
+                    <span class="text-primary fw-bold fs-4">1</span>
+                    <div><h3 class="h6">Revisa tus proyectos</h3><p class="text-secondary mb-0">Consulta la lista principal.</p></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex gap-3">
+                    <span class="text-primary fw-bold fs-4">2</span>
+                    <div><h3 class="h6">Agrega una idea</h3><p class="text-secondary mb-0">Registra un nuevo proyecto.</p></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex gap-3">
+                    <span class="text-primary fw-bold fs-4">3</span>
+                    <div><h3 class="h6">Consulta los detalles</h3><p class="text-secondary mb-0">Abre cualquier proyecto.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private void VerProyectos()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+
+    private void CrearProyecto()
+    {
+        NavigationManager.NavigateTo("/crear-proyecto");
+    }
+}

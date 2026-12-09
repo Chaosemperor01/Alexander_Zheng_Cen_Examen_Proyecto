@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AppCore/AppCore.csproj" Id="7bd8d907-aca7-4d52-a02c-02d0c3f3c994" />
+  <Project Path="AppMAUIBlazor/AppMAUIBlazor.csproj" />
+</Solution>

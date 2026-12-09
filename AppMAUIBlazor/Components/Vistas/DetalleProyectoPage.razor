@@ -1,0 +1,38 @@
+@page "/detalle-proyecto/{Id:int}"
+@inject AppCore.ProyectosService ProyectosService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Detalle del Proyecto</PageTitle>
+
+<div class="container py-4">
+    <h1>Detalle del Proyecto</h1>
+
+    @if (proyecto is null)
+    {
+        <p class="alert alert-warning">No se encontró un proyecto con ese Id.</p>
+    }
+    else
+    {
+        <p>Viendo detalles del Proyecto con Id: <strong>@Id</strong></p>
+        <p><strong>Nombre:</strong> @proyecto.Nombre</p>
+    }
+
+    <button class="btn btn-secondary" @onclick="Volver">Volver</button>
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private AppCore.Proyecto? proyecto;
+
+    protected override void OnParametersSet()
+    {
+        proyecto = ProyectosService.ObtenerTodos().FirstOrDefault(p => p.Id == Id);
+    }
+
+    private void Volver()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+}

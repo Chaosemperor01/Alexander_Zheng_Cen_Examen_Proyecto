@@ -1,0 +1,59 @@
+@page "/"
+@inject AppCore.ProyectosService ProyectosService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Gestor de Proyectos MAUI Blazor</PageTitle>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Gestor de Proyectos MAUI Blazor</h1>
+        <button class="btn btn-primary" @onclick="CrearNuevoProyecto">
+            Crear Nuevo Proyecto
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var proyecto in proyectos)
+                {
+                    <tr>
+                        <td>@proyecto.Id</td>
+                        <td>📁 @proyecto.Nombre</td>
+                        <td>
+                            <button class="btn btn-outline-primary btn-sm" @onclick="() => VerDetalle(proyecto.Id)">
+                                Ver detalle
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private List<AppCore.Proyecto> proyectos = new();
+
+    protected override void OnInitialized()
+    {
+        proyectos = ProyectosService.ObtenerTodos();
+    }
+
+    private void CrearNuevoProyecto()
+    {
+        NavigationManager.NavigateTo("/crear-proyecto");
+    }
+
+    private void VerDetalle(int id)
+    {
+        NavigationManager.NavigateTo($"/detalle-proyecto/{id}");
+    }
+}

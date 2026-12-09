@@ -1,0 +1,37 @@
+@page "/crear-proyecto"
+@inject AppCore.ProyectosService ProyectosService
+@inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+
+<PageTitle>Crear Proyecto</PageTitle>
+
+<div class="container py-4">
+    <h1>Crear Nuevo Proyecto</h1>
+
+    <EditForm Model="proyecto" OnValidSubmit="Guardar">
+        <DataAnnotationsValidator />
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre del proyecto</label>
+            <InputText id="nombre" class="form-control" @bind-Value="proyecto.Nombre" />
+            <ValidationMessage For="@(() => proyecto.Nombre)" />
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary ms-2" @onclick="Volver">Volver</button>
+    </EditForm>
+</div>
+
+@code {
+    private AppCore.Proyecto proyecto = new();
+
+    private async Task Guardar()
+    {
+        ProyectosService.Agregar(proyecto);
+        await JSRuntime.InvokeVoidAsync("alert", "Proyecto creado con éxito (simulado)");
+        NavigationManager.NavigateTo("/");
+    }
+
+    private void Volver()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+}
